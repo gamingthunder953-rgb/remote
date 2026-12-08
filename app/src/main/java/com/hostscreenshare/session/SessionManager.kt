@@ -215,7 +215,7 @@ class SessionManager(
         }
 
         // Open signaling channel to receive incoming PAIR_REQUEST if configured
-        signalingClient.connect(signalingUrl)
+        signalingClient.connect(signalingUrl, _uiState.value.hostFingerprint, "host")
         startChallengeExpiryWatcher()
         logger.info("Pairing", "Generated short-lived pairing challenge id=${challenge.challengeId.take(8)}")
     }
@@ -321,7 +321,7 @@ class SessionManager(
                 if (!res.accepted) return@withLock
                 isViewerAuthenticated = false
                 updateUiStateFromMachine("Connecting to signaling for ${viewer.displayName}...")
-                signalingClient.connect(url)
+                signalingClient.connect(url, _uiState.value.hostFingerprint, "host")
                 startConnectionTimeoutWatcher()
             }
         }
