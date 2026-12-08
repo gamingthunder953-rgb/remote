@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Host Screen Share</string>
+    <string name="notification_channel_name">Active Screen Sharing</string>
+    <string name="notification_channel_description">Displays an ongoing notification whenever your screen is actively shared or paused with a paired Viewer.</string>
+    <string name="notification_title_sharing">Sharing screen with %1$s</string>
+    <string name="notification_text_sharing">Visual screen only (no audio). Tap Stop Sharing at any time.</string>
+    <string name="notification_title_paused">Screen sharing paused (%1$s)</string>
+    <string name="notification_text_paused">No screen frames are being transmitted. Open app to resume or stop.</string>
+    <string name="notification_action_stop">Stop Sharing</string>
+</resources>
