@@ -2,6 +2,9 @@ package com.hostscreenshare.viewer
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
@@ -17,6 +20,9 @@ class ViewerMainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val manager = (application as ViewerApp).sessionManager
+        val scanQrLauncher = registerForActivityResult(ScanContract()) { result ->
+            result.contents?.let { manager.submitPairingFromQrJson(it) }
+        }
 
         setContent {
             val uiState by manager.uiState.collectAsStateWithLifecycle()
@@ -40,6 +46,15 @@ class ViewerMainActivity : ComponentActivity() {
                     composable("pair") {
                         ViewerPairingScreen(
                             onBack = { navController.popBackStack() },
+                            onScanQr = {
+                                scanQrLauncher.launch(
+                                    ScanOptions()
+                                        .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                                        .setPrompt("Scan the QR code shown on the Host phone")
+                                        .setBeepEnabled(false)
+                                        .setOrientationLocked(true)
+                                )
+                            },
                             onSubmitQrJson = { manager.submitPairingFromQrJson(it) },
                             onSubmitManual = { url, ch, code, pub ->
                                 manager.submitPairingFields(url, ch, code, pub)
