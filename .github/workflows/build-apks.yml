@@ -3,6 +3,8 @@ name: Build Host and Viewer APKs
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [ main, master ]
   push:
     branches: [ main, master ]
 
