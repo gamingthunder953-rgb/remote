@@ -136,7 +136,7 @@ class ViewerSessionManager(
                 statusDetail = "Connecting to Host signaling to submit pairing request..."
             )
         }
-        signaling.connect(payload.signalingUrl)
+        signaling.connect(payload.signalingUrl, crypto.computeFingerprint(payload.hostPubKey), "viewer")
     }
 
     fun connectToPairedHost() {
@@ -148,7 +148,7 @@ class ViewerSessionManager(
                 statusDetail = "Connecting to ${host.hostDisplayName}..."
             )
         }
-        signaling.connect(host.signalingUrl)
+        signaling.connect(host.signalingUrl, host.hostFingerprint, "viewer")
     }
 
     fun requestScreenView() {

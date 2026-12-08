@@ -60,15 +60,24 @@ class ViewerSignalingClient(
     private var reconnectJob: Job? = null
     private var heartbeatJob: Job? = null
 
-    fun connect(rawUrl: String): Result<Unit> {
+    fun connect(rawUrl: String, roomId: String? = null, role: String = "viewer"): Result<Unit> {
         val check = validateUrl(rawUrl)
         if (check.isFailure) return check
         disconnect(graceful = true)
-        currentUrl = rawUrl.trim()
+        currentUrl = buildRoutedUrl(rawUrl, roomId, role)
         manualClose = false
         reconnectAttempt = 0
         openSocket()
         return Result.success(Unit)
+    }
+
+    private fun buildRoutedUrl(rawUrl: String, roomId: String?, role: String): String {
+        val base = rawUrl.trim()
+        if (roomId.isNullOrBlank()) return base
+        require(role == "host" || role == "viewer") { "Invalid signaling role." }
+        require(roomId.matches(Regex("(?:[A-F0-9]{4}-){5}[A-F0-9]{4}"))) { "Invalid Host routing identity." }
+        val separator = if (base.contains('?')) '&' else '?'
+        return "${base}${separator}room=${roomId}&role=${role}"
     }
 
     fun disconnect(graceful: Boolean = true) {
