@@ -280,6 +280,7 @@ private fun WebRtcSurfaceView(receiver: ViewerWebRtcReceiver) {
 @Composable
 fun ViewerPairingScreen(
     onBack: () -> Unit,
+    onScanQr: () -> Unit,
     onSubmitQrJson: (String) -> Unit,
     onSubmitManual: (signalingUrl: String, challengeId: String, code: String, hostPubKey: String) -> Unit
 ) {
@@ -310,9 +311,17 @@ fun ViewerPairingScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                "Paste the QR payload JSON from Host Screen Share, or enter the pairing fields manually:",
+                "Scan the QR displayed on the Host phone, or paste its JSON payload below:",
                 style = MaterialTheme.typography.bodyMedium
             )
+            OutlinedButton(
+                onClick = onScanQr,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+            ) {
+                Text("Scan Host QR Code")
+            }
             OutlinedTextField(
                 value = qrJson,
                 onValueChange = { qrJson = it },
